@@ -101,9 +101,9 @@ class InPlaceApplyProcessor implements JsonPatchProcessor {
                         "Missing field \"" + token.getField() + "\"", Operation.REPLACE, path.getParent());
             parentNode.objectValue().replace(token.getField(), value);
         } else if (parentNode.isArray()) {
-            if (token.getIndex() >= parentNode.size())
+            if (token.getIndex() == JsonPointer.LAST_INDEX || token.getIndex() >= parentNode.size())
                 throw new JsonPatchApplicationException(
-                        "Array index " + token.getIndex() + " out of bounds", Operation.REPLACE, path.getParent());
+                        "Array index " + token + " out of bounds", Operation.REPLACE, path.getParent());
             parentNode.arrayValue().set(token.getIndex(), value);
         } else {
             throw new JsonPatchApplicationException(
@@ -126,9 +126,9 @@ class InPlaceApplyProcessor implements JsonPatchProcessor {
         }
         else if (parentNode.isArray()) {
             if (!flags.contains(CompatibilityFlags.REMOVE_NONE_EXISTING_ARRAY_ELEMENT) &&
-                    token.getIndex() >= parentNode.size())
+                    (token.getIndex() == JsonPointer.LAST_INDEX || token.getIndex() >= parentNode.size()))
                 throw new JsonPatchApplicationException(
-                        "Array index " + token.getIndex() + " out of bounds", Operation.REMOVE, path.getParent());
+                        "Array index " + token + " out of bounds", Operation.REMOVE, path.getParent());
             parentNode.arrayValue().remove(token.getIndex());
         } else {
             throw new JsonPatchApplicationException(
