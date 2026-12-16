@@ -107,6 +107,20 @@ public class ApiTest {
         JsonPatch.validate(invalid);
     }
 
+    @Test(expected = JsonPatchApplicationException.class)
+    public void replaceAtEndOfArrayTokenShouldThrowJsonPatchApplicationException() throws IOException {
+        JsonNode patch = readTree("[{\"op\": \"replace\", \"path\": \"/arr/-\", \"value\": 99}]");
+        JsonNode source = readTree("{\"arr\": [1, 2]}");
+        JsonPatch.apply(patch, source);
+    }
+
+    @Test(expected = JsonPatchApplicationException.class)
+    public void removeAtEndOfArrayTokenShouldThrowJsonPatchApplicationException() throws IOException {
+        JsonNode patch = readTree("[{\"op\": \"remove\", \"path\": \"/arr/-\"}]");
+        JsonNode source = readTree("{\"arr\": [1, 2]}");
+        JsonPatch.apply(patch, source);
+    }
+
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
     private static JsonNode readTree(String jsonString) throws IOException {
