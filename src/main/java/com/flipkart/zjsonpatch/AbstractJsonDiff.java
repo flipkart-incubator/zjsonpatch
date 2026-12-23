@@ -225,7 +225,8 @@ public abstract sealed class AbstractJsonDiff permits Jackson3JsonDiff, JsonDiff
     private void introduceExplicitRemoveAndAddOperation() {
         List<Diff> updatedDiffs = new ArrayList<Diff>();
         for (Diff diff : diffs) {
-            if (!diff.getOperation().equals(Operation.REPLACE) || diff.getSrcValue() == null) {
+            // a replace of the whole document cannot be split, since the root cannot be removed
+            if (!diff.getOperation().equals(Operation.REPLACE) || diff.getSrcValue() == null || diff.getPath().isRoot()) {
                 updatedDiffs.add(diff);
                 continue;
             }

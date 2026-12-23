@@ -51,6 +51,7 @@ public enum DiffFlags {
      * {@code "op": "replace", "fromValue": "F1", "value": "F2" }
      * The above instruction will be split into
      * {@code "op":"remove", "value":"F1" } and {@code "op":"add", "value":"F2"} respectively.
+     * A replace of the whole document is not split, since remove is not a valid operation at the document root.
      * <p>
      * Please note that this is a non-standard extension to RFC 6902 and will not affect
      * how patches produced by this library are processed by this or other libraries.
