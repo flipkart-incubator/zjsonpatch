@@ -49,6 +49,19 @@ public class JsonDiffTest {
     }
 
     @Test
+    public void testBinaryValueRoundTrip() {
+        ObjectNode source = objectMapper.createObjectNode().put("data", new byte[] {1, 2});
+        ObjectNode target = objectMapper.createObjectNode().put("data", new byte[] {1, 3});
+
+        JsonNode patch = JsonDiff.asJson(source, target);
+
+        assertEquals(1, patch.size());
+        assertEquals("replace", patch.get(0).get("op").asText());
+        assertEquals(target.get("data"), patch.get(0).get("value"));
+        assertEquals(target, JsonPatch.apply(patch, source));
+    }
+
+    @Test
     public void testSampleJsonDiff() {
         for (int i = 0; i < jsonNode.size(); i++) {
             JsonNode first = jsonNode.get(i).get("first");
