@@ -147,6 +147,7 @@ public class Jackson2NodeWrapper implements JsonNodeWrapper {
             case VALUE_TRUE -> JsonTokenWrapper.VALUE_TRUE;
             case VALUE_FALSE -> JsonTokenWrapper.VALUE_FALSE;
             case VALUE_NULL -> JsonTokenWrapper.VALUE_NULL;
+            case VALUE_EMBEDDED_OBJECT -> JsonTokenWrapper.VALUE_EMBEDDED_OBJECT;
             default -> null;
         };
     }

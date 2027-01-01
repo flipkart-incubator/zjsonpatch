@@ -149,6 +149,7 @@ public class Jackson3NodeWrapper implements JsonNodeWrapper {
         if (token == tools.jackson.core.JsonToken.VALUE_TRUE) return JsonTokenWrapper.VALUE_TRUE;
         if (token == tools.jackson.core.JsonToken.VALUE_FALSE) return JsonTokenWrapper.VALUE_FALSE;
         if (token == tools.jackson.core.JsonToken.VALUE_NULL) return JsonTokenWrapper.VALUE_NULL;
+        if (token == tools.jackson.core.JsonToken.VALUE_EMBEDDED_OBJECT) return JsonTokenWrapper.VALUE_EMBEDDED_OBJECT;
         
         return null;
     }

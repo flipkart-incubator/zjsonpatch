@@ -29,5 +29,6 @@ public enum JsonTokenWrapper {
     VALUE_NUMBER_FLOAT,
     VALUE_TRUE,
     VALUE_FALSE,
-    VALUE_NULL
+    VALUE_NULL,
+    VALUE_EMBEDDED_OBJECT
 }
