@@ -50,7 +50,11 @@ enum NodeType {
     /**
      * String nodes
      */
-    STRING("string");
+    STRING("string"),
+    /**
+     * Embedded scalar values, including binary nodes.
+     */
+    EMBEDDED_OBJECT("embedded_object");
 
     /**
      * The name for this type, as encountered in a JSON schema
@@ -69,6 +73,7 @@ enum NodeType {
         TOKEN_MAP.put(JsonTokenWrapper.VALUE_NULL, NULL);
         TOKEN_MAP.put(JsonTokenWrapper.START_OBJECT, OBJECT);
         TOKEN_MAP.put(JsonTokenWrapper.VALUE_STRING, STRING);
+        TOKEN_MAP.put(JsonTokenWrapper.VALUE_EMBEDDED_OBJECT, EMBEDDED_OBJECT);
 
     }
 
